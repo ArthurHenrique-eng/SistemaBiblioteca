@@ -16,7 +16,9 @@ CREATE TABLE estudante (
     nome VARCHAR(100) NOT NULL,
     turma VARCHAR(20) NOT NULL,
     matricula VARCHAR(20) NOT NULL UNIQUE,
-    contato VARCHAR(50)
+    contato VARCHAR(50),
+    login VARCHAR(50) UNIQUE,
+    password VARCHAR(255)
 );
 
 -- Tabela Livro
@@ -32,11 +34,12 @@ CREATE TABLE livro (
 );
 
 -- Tabela Empréstimo
+-- id_funcionario fica NULL no autoempréstimo e quando o funcionário é excluído
 CREATE TABLE emprestimo (
     id_emprestimo INT AUTO_INCREMENT PRIMARY KEY,
     id_estudante INT NOT NULL,
     id_livro INT NOT NULL,
-    id_funcionario INT NOT NULL,
+    id_funcionario INT NULL,
     data_emprestimo DATE NOT NULL,
     data_devolucao_prevista DATE NOT NULL,
     data_devolucao_real DATE,
@@ -54,7 +57,7 @@ CREATE TABLE emprestimo (
 
     CONSTRAINT fk_emprestimo_funcionario FOREIGN KEY (id_funcionario)
         REFERENCES funcionario(id_funcionario)
-        ON DELETE RESTRICT
+        ON DELETE SET NULL
         ON UPDATE CASCADE
 );
 
@@ -64,21 +67,3 @@ CREATE INDEX idx_livro_autor ON livro(autor);
 CREATE INDEX idx_livro_categoria ON livro(categoria);
 CREATE INDEX idx_emprestimo_status ON emprestimo(status);
 CREATE INDEX idx_estudante_matricula ON estudante(matricula);
-
-
--- Modificação da tabela emprestimo para adicionar a coluna id_funcionario
-SELECT CONSTRAINT_NAME
-FROM information_schema.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = 'biblioteca_escolar'
-  AND TABLE_NAME = 'emprestimo'
-  AND COLUMN_NAME = 'id_funcionario'
-  AND REFERENCED_TABLE_NAME = 'funcionario';
-
-  ALTER TABLE emprestimo
-    DROP FOREIGN KEY nome_encontrado_aqui;
-
-ALTER TABLE emprestimo
-    ADD CONSTRAINT fk_emprestimo_funcionario FOREIGN KEY (id_funcionario)
-        REFERENCES funcionario(id_funcionario)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE;
