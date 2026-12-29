@@ -24,8 +24,8 @@ def registrar_emprestimo():
     id_funcionario = data.get("id_funcionario")
     data_devolucao_prevista = data.get("data_devolucao_prevista")
 
-    if not all([id_estudante, id_livro, data_devolucao_prevista]):
-        return jsonify({"erro": "id_estudante, id_livro e "
+    if not all([id_estudante, id_livro, id_funcionario, data_devolucao_prevista]):
+        return jsonify({"erro": "id_estudante, id_livro, id_funcionario e "
                                  "data_devolucao_prevista são obrigatórios"}), 400
 
     return _criar_emprestimo(id_estudante, id_livro, id_funcionario, data_devolucao_prevista)
